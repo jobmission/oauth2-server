@@ -7,9 +7,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.core.session.SessionRegistry;
 import org.springframework.security.core.session.SessionRegistryImpl;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -54,13 +54,12 @@ public class DefaultSecurityConfig {
     @Bean
     SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) throws Exception {
         http
-            .securityMatcher("/management/**", "/assets/**", "/favicon.ico", "/signIn", "/signUp", "/security_check", "/404", "/captcha/**", "/.well-known/openid-configuration")
             .authorizeHttpRequests(requestMatcherRegistry ->
                 requestMatcherRegistry.requestMatchers("/assets/**", "/favicon.ico", "/signIn", "/signUp", "/security_check", "/404", "/captcha/**", "/.well-known/openid-configuration").permitAll()
                     .requestMatchers("/management/**").hasAnyAuthority(RoleEnum.ROLE_SUPER.name())
                     .requestMatchers("/oauth2/signUp").permitAll()
                     .anyRequest().authenticated())
-            .csrf(AbstractHttpConfigurer::disable)
+            .csrf(Customizer.withDefaults())
             .logout(logoutCustomizer ->
                 logoutCustomizer
                     .logoutUrl("/logout")

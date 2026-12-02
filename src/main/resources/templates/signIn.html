@@ -13,7 +13,7 @@
 </head>
 
 <body>
-	<form id="signInForm" action="/security_check" method="post">
+	<form id="signInForm" action="/security_check" th:action="@{/security_check}" method="post">
 		<div class="container mt-5">
 			<div class="row justify-content-center">
 				<div class="col-sm-3">
@@ -68,6 +68,9 @@
                requestCaptchaDataUrl: "/captcha/gen",
                // 验证接口 (必选项,必须配置, 要符合tianai-captcha默认验证码校验接口规范) 参考 https://gitee.com/tianai/tianai-captcha-demo
                validCaptchaUrl: "/captcha/check",
+               requestHeaders: {
+                   'X-CSRF-TOKEN': /*[[${_csrf.token}]]*/ ''
+               },
                // 验证码绑定的div块 (必选项,必须配置)
                bindEl: "#captcha-box",
                // 验证成功回调函数(必选项,必须配置)

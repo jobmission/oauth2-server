@@ -16,7 +16,7 @@
 //import org.springframework.security.oauth2.provider.*;
 //import org.springframework.security.oauth2.provider.token.AbstractTokenGranter;
 //import org.springframework.security.oauth2.provider.token.AuthorizationServerTokenServices;
-//import org.springframework.web.client.RestTemplate;
+//import org.springframework.web.client.RestClient;
 //
 //import java.io.IOException;
 //import java.util.*;
@@ -35,7 +35,7 @@
 //
 //    private RoleRepository roleRepository;
 //
-//    private RestTemplate restTemplate = new RestTemplate();
+//    private RestClient restClient = RestClient.create();
 //
 //    public WeChatMiniProgramTokenGranter(ThirdPartyAccountRepository thirdPartyAccountRepository,
 //                                         RoleRepository roleRepository,
@@ -61,7 +61,7 @@
 //        params.put("appId", appId);
 //        params.put("secret", secret);
 //        params.put("code", code);
-//        String result = restTemplate.getForObject(weChatCodeUrl, String.class, params);
+//        String result = restClient.get().uri(weChatCodeUrl, params).retrieve().body(String.class);
 //
 //        try {
 //            Map<String, String> openIdMap = JsonUtil.jsonStringToObject(result, new TypeReference<Map<String, String>>() {

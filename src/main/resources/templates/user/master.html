@@ -43,7 +43,9 @@
                     <a class="nav-link" href="/management/user/">用户管理</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/logout">退出</a>
+                    <form th:action="@{/logout}" method="post">
+                        <button type="submit" class="nav-link border-0 bg-transparent">退出</button>
+                    </form>
                 </li>
             </ul>
             <!--<ul class="navbar-nav">
@@ -290,6 +292,9 @@
                 $.ajax({
                     type: 'POST',
                     url: '/management/user/details',
+                    headers: {
+                        'X-CSRF-TOKEN': /*[[${_csrf.token}]]*/ ''
+                    },
                     data: {
                         id: $("#id").val(),
                         nickName: $("#nickName").val(),
@@ -318,6 +323,9 @@
                 $.ajax({
                     type: 'POST',
                     url: '/management/user/details',
+                    headers: {
+                        'X-CSRF-TOKEN': /*[[${_csrf.token}]]*/ ''
+                    },
                     data: {id: userId, deleteOperation: deleteOperation},
                     success: function (data) {
                         $table.bootstrapTable('refresh')

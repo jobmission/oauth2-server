@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.converter.HttpMessageNotWritableException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.web.access.AccessDeniedHandler;
+import org.springframework.security.web.csrf.CsrfException;
 import org.springframework.stereotype.Component;
 import tools.jackson.core.JsonEncoding;
 import tools.jackson.core.JsonGenerator;
@@ -25,6 +26,10 @@ public class CustomAccessDeniedHandler implements AccessDeniedHandler {
     @Override
     public void handle(HttpServletRequest request,
                        HttpServletResponse response, AccessDeniedException e) throws IOException {
+        if (e instanceof CsrfException) {
+            response.sendError(HttpServletResponse.SC_FORBIDDEN);
+            return;
+        }
         //服务器地址
         String toUrl = ClientIpUtil.getFullRequestUrl(request);
         boolean isAjax = "XMLHttpRequest".equals(request

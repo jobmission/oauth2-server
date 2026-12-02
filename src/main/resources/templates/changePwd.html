@@ -15,7 +15,7 @@
     <div class="container mt-5">
         <div class="row justify-content-center">
             <div class="col-sm-6">
-                <form id="changePasswordForm" action="/user/changePwd" method="post">
+                <form id="changePasswordForm" action="/user/changePwd" th:action="@{/user/changePwd}" method="post">
                     <div class="form-group row my-2">
                         <label class="col-3 col-form-label text-end"></label>
                         <div class="col-9">
@@ -45,11 +45,12 @@
                     <div class="form-group row my-2">
                         <label class="col-3 col-form-label"></label>
                         <div class="col-9">
-                            <button type="submit" class="btn btn-primary">提交</button> <a class="btn btn-sm" href="/logout">退出</a>
+                            <button type="submit" class="btn btn-primary">提交</button> <button type="submit" form="logoutForm" class="btn btn-sm">退出</button>
                         </div>
                     </div>
 
                 </form>
+                <form id="logoutForm" th:action="@{/logout}" method="post"></form>
             </div>
         </div>
     </div>
@@ -65,7 +66,7 @@
     /*<![CDATA[*/
 
     $(document).ready(function () {
-        $("form").submit(function(e){
+        $("#changePasswordForm").submit(function(e){
                if (!$("#oldPassword").val() || !$("#newPassword").val() || !$("#confirmPassword").val()) {
                      e.preventDefault();
                      Swal.fire({
